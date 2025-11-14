@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status China</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="lobby-view">
+        <h1>Payment Status China</h1>
+        
+        <form id="create-sheet-form">
+            <input type="text" id="new-sheet-name" placeholder="New sheet name..." required>
+            <button type="submit">Create New Sheet</button>
+        </form>
+        
+        <h2>My Sheets</h2>
+        <div id="sheet-list">
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <div id="table-view-container">
+        <div class="table-header">
+            <button id="back-to-lobby"> &larr; Back to Sheets</button>
+            <h2 id="current-sheet-name"></h2>
+            
+            <div class="zoom-controls">
+                <span>Zoom:</span>
+                <input type="range" id="zoom-slider" min="50" max="200" value="100" step="10">
+                <span id="zoom-level-display">100%</span>
+            </div>
+            </div>
+
+        <div class="table-container">
+            <table id="sheet">
+                <thead>
+                    <tr id="coord-header"></tr>
+                    <tr id="title-header"></tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="controls">
+            <button id="addRow">Add Row</button>
+        </div>
+    </div>
+
+</body>
+</html>

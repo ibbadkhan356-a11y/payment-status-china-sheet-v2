@@ -1,0 +1,504 @@
+/* ======== GLOBAL STYLES ======== */
+:root {
+    /* Professional color palette */
+    --primary-color: #2a5298;
+    --primary-hover: #21417a;
+    --light-gray: #f8f9fa;
+    --medium-gray: #dee2e6;
+    --dark-gray: #212529;
+    --date-color: #0d6efd;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: var(--light-gray);
+    color: var(--dark-gray);
+    line-height: 1.5;
+}
+
+h1, h2 {
+    font-weight: 600;
+}
+
+button {
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+button:hover, button:focus {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-hover);
+    outline: none;
+}
+
+/* --- RESPONSIVE BUTTONS & INPUTS --- */
+@media (max-width: 600px) {
+    button, input[type="text"] {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+}
+
+/* ======== LOBBY VIEW ======== */
+#lobby-view {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px 30px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--medium-gray);
+}
+
+#lobby-view h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--dark-gray);
+    margin-bottom: 25px;
+}
+
+#create-sheet-form {
+    display: flex;
+    flex-wrap: wrap; 
+    margin-bottom: 20px;
+}
+
+#create-sheet-form input[type="text"] {
+    flex: 1; 
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    margin-right: 10px;
+}
+#create-sheet-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+}
+
+#sheet-list .sheet-item {
+    background: var(--white);
+    border: 1px solid var(--medium-gray);
+    padding: 18px 24px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+#sheet-list .sheet-item:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+
+/* ======== TABLE VIEW ======== */
+
+#table-view-container {
+    display: none;
+    padding: 10px; 
+}
+
+.table-header {
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: center;
+    margin-bottom: 15px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.table-header h2 {
+    margin: 0 0 0 15px;
+}
+
+#back-to-lobby {
+    background-color: #6c757d;
+}
+#back-to-lobby:hover {
+    background-color: #5a6268;
+}
+
+/* --- Table Styling (Modern & Responsive) --- */
+.table-container {
+    width: 100%;
+    overflow: auto; /* Scrolls in both directions */
+    max-height: 80vh; 
+    
+    border: 1px solid var(--medium-gray);
+    background-color: var(--white);
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--medium-gray) var(--white);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: auto; 
+    
+    /* >>>>> NEW: Add transition for smooth zoom <<<<< */
+    transition: zoom 0.1s ease-out;
+}
+
+/* --- Table Headers (Two Rows) --- */
+thead {
+    z-index: 10;
+}
+
+/* Row 1: A, B, C... */
+#coord-header th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background-color: #e9ecef;
+    border: 1px solid var(--medium-gray);
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 0.9em;
+    min-width: 140px;
+}
+
+/* Row 2: Order No., Qty... */
+#title-header th {
+    position: sticky;
+    top: 38px; /* Height of the first header row */
+    z-index: 2;
+    background-color: var(--light-gray); 
+    border: 1px solid var(--medium-gray);
+    padding: 10px 14px; 
+    font-weight: 600;
+    text-align: center;
+    min-width: 140px;
+}
+
+/* Top-Left Corner (2 sticky cells) */
+#coord-header th:first-child {
+    left: 0;
+    z-index: 4; /* Highest */
+}
+#title-header th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1; 
+    background-color: var(--light-gray);
+}
+
+
+/* --- Table Body (Sticky & Styled) --- */
+
+/* Row Number Cell (1, 2, 3...) */
+tbody th.coord-cell {
+    position: sticky;
+    left: 0; 
+    z-index: 1; 
+    background-color: var(--light-gray); 
+    border: 1px solid var(--medium-gray);
+    width: 50px; /* Back to simple */
+    min-width: 50px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-align: center;
+    padding: 8px;
+}
+
+tbody td {
+    border: 1px solid var(--medium-gray);
+    padding: 10px 14px;
+    height: 22px; 
+    vertical-align: top;
+    white-space: pre-wrap;
+    min-width: 140px;
+    
+    /* >>>>> NEW: Added for smooth expand/shrink <<<<< */
+    transition: height 0.15s ease-out;
+}
+
+/*
+ * >>>>> NEW: QTY COLUMN WIDTH <<<<<
+ */
+.qty-column {
+    min-width: 420px; /* 140px * 3 */
+    width: 420px;
+}
+
+/* Merged "Order No." cell */
+tbody td[rowspan="3"] {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 500;
+}
+
+td[contenteditable="true"] {
+    outline: none;
+}
+
+td[contenteditable="true"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.2) inset;
+    background-color: #fcfdff;
+}
+
+/*
+ * >>>>> NEW: ROW EXPAND LOGIC <<<<<
+ */
+td.row-expanded {
+    height: auto;
+    white-space: normal;
+}
+/*
+ * >>>>> END NEW ROW EXPAND LOGIC <<<<<
+ */
+
+/*
+ * >>>>> NEW: STATUS DROPDOWN CELL <<<<<
+ */
+.status-dropdown-cell {
+    padding: 5px; /* Reduce padding to fit select */
+}
+.status-dropdown-cell select {
+    width: 100%;
+    font-size: 14px;
+    border: none;
+    background: transparent;
+}
+.status-dropdown-cell select:focus {
+    outline: none;
+}
+
+
+/* --- Main Row / Subrow Styling --- */
+tbody tr[data-sub-row-index="0"] td,
+tbody tr[data-sub-row-index="0"] th {
+    border-top: 2px solid #a0a0a0;
+}
+
+/* --- Date Cell Styling --- */
+td.date-cell {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--date-color);
+    font-style: italic;
+    white-space: nowrap; 
+}
+
+/* --- Formula Cell Styling --- */
+td.formula-cell {
+    background-color: var(--light-gray);
+    color: #333;
+}
+
+
+/*
+ * >>>>> SECTION FOR ACTIONS COLUMN & LOCK <<<<<
+ */
+
+/* Actions Header Cells (W) */
+#coord-header th.actions-header-cell,
+#title-header th.actions-header-cell {
+    min-width: 80px;
+    width: 80px;
+}
+
+/* Actions Data Cell (W) */
+tbody td.actions-cell {
+    vertical-align: middle;
+    text-align: center;
+    min-width: 80px;
+    width: 80px;
+}
+
+/* The Lock Button */
+.lock-btn {
+    padding: 0;
+    font-size: 16px;
+    /* "Ghost" button style */
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--medium-gray);
+    box-shadow: none;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    line-height: 32px;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.lock-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+/* Styles for a locked row */
+.row-locked td {
+    background-color: #f8f9fa; /* Light gray */
+    color: #6c757d; /* Muted text */
+    font-style: italic;
+}
+.row-locked td.date-cell {
+    color: var(--date-color);
+}
+.row-locked td.formula-cell {
+    color: #333;
+}
+/* We still want the actions button to be clickable */
+.row-locked td.actions-cell {
+    background-color: var(--white);
+}
+
+
+/* ======== NON-STICKY CONTROLS ======== */
+.controls {
+    max-width: 1400px;
+    margin: 20px auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controls button {
+    margin: 0;
+    width: 200px;
+    max-width: 100%;
+}
+
+
+/* --- FULL RESPONSIVENESS FOR SMALL SCREENS --- */
+@media (max-width: 600px) {
+    body { margin: 0; }
+    #lobby-view { margin: 10px; padding: 15px; }
+    #lobby-view h1 { font-size: 1.75rem; }
+    #table-view-container { padding: 0; }
+    .table-header { padding: 10px; margin-bottom: 0; }
+    
+    .table-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        max-height: 75vh;
+    }
+
+    tbody td, thead th {
+        padding: 8px 10px;
+        min-width: 120px;
+    }
+    
+    /* >>>>> NEW: QTY COLUMN WIDTH on Mobile <<<<< */
+    .qty-column {
+        min-width: 360px; /* 120px * 3 */
+        width: 360px;
+    }
+
+    /* Make actions column smaller on mobile */
+    #coord-header th.actions-header-cell,
+    #title-header th.actions-header-cell,
+    tbody td.actions-cell {
+        min-width: 60px;
+        width: 60px;
+    }
+    
+    .controls { padding: 0 10px; margin: 15px auto; }
+    .controls button { width: 100%; max-width: 300px; }
+}
+
+/* ======== CUSTOM SCROLLBAR ======== */
+.table-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.table-container::-webkit-scrollbar-track {
+    background: var(--light-gray);
+    border-radius: 12px;
+}
+.table-container::-webkit-scrollbar-thumb {
+    background-color: var(--medium-gray);
+    border-radius: 10px;
+    border: 2px solid var(--light-gray);
+}
+.table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #b0b0b0;
+}
+
+/* ======== NEW: ZOOM CONTROLS ======== */
+.zoom-controls {
+    margin-left: auto; /* Pushes to the right */
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#zoom-slider {
+    margin: 0 5px 0 10px;
+    cursor: pointer;
+}
+
+#zoom-level-display {
+    width: 50px; /* Gives it a fixed width */
+    text-align: right;
+}
+
+
+/*
+ * >>>>> UPDATED: FORMULA POINTING INDICATOR <<<<<
+ */
+
+/* 1. The new pulsing glow animation */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25) !important;
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(13, 110, 253, 0.5) !important;
+    }
+    100% {
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25) !important;
+    }
+}
+
+/* 2. The cell that is being edited */
+td.formula-editing {
+    outline: 2px solid var(--date-color) !important;
+    outline-offset: -2px;
+    position: relative;
+    z-index: 5;
+    
+    /* Apply the new animation */
+    animation: pulse-glow 1.5s infinite;
+}
+
+/* 3. The new cursor for the table body */
+tbody.formula-mode-active {
+    cursor: crosshair;
+}
